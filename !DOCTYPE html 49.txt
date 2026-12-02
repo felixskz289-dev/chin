@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Урок 1 · 在家 — At home · 7 слов HSK 1</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family:'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: linear-gradient(135deg, #1a2340 0%, #2c3e6b 50%, #3b2f63 100%);
+    color:#eef1f8; min-height:100vh;
+  }
+  header { text-align:center; padding:28px 16px 10px; }
+  header h1 { font-size:1.8rem; letter-spacing:2px; }
+  header h1 span { color:#ffd76e; }
+  header p { color:#aab4d4; margin-top:6px; font-size:.95rem; }
+  .nav { display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin:18px auto; max-width:820px; }
+  .nav button {
+    background:rgba(255,255,255,.08); color:#dfe6f5; border:1px solid rgba(255,255,255,.18);
+    padding:9px 16px; border-radius:20px; cursor:pointer; font-size:.9rem; transition:.2s;
+  }
+  .nav button.active, .nav button:hover { background:#ffd76e; color:#1a2340; border-color:#ffd76e; font-weight:600; }
+  .tab { display:none; max-width:820px; margin:0 auto 40px; padding:0 16px; animation:fade .3s; }
+  .tab.active { display:block; }
+  @keyframes fade { from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;} }
+  .card-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px; }
+  .flip-card { height:190px; perspective:1000px; cursor:pointer; }
+  .flip-inner { position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d; }
+  .flip-card.flipped .flip-inner { transform:rotateY(180deg); }
+  .flip-face {
+    position:absolute; inset:0; backface-visibility:hidden; border-radius:16px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+    box-shadow:0 6px 18px rgba(0,0,0,.35); padding:12px; text-align:center;
+  }
+  .flip-front { background:linear-gradient(150deg,#ffffff,#dfe8ff); color:#22315e; }
+  .flip-front .char { font-size:3rem; font-weight:700; }
+  .flip-front .pin { font-size:1.15rem; color:#5163a0; }
+  .flip-back { background:linear-gradient(150deg,#3a4a7f,#232f57); transform:rotateY(180deg); }
+  .flip-back .emoji { font-size:3rem; }
+  .flip-back .word { font-size:1.4rem; font-weight:600; color:#ffd76e; }
+  .flip-back .pos { font-size:.85rem; color:#aab4d4; }
+  .hint { text-align:center; color:#8f9cc4; font-size:.85rem; margin:14px 0 18px; }
+  .btn-speak {
+    background:#ffd76e; border:none; border-radius:50%; width:38px; height:38px; font-size:1.1rem;
+    cursor:pointer; color:#1a2340; transition:.15s;
+  }
+  .btn-speak:hover { transform:scale(1.12); }
+  /* Quiz */
+  .quiz-box { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); border-radius:18px; padding:26px; text-align:center; }
+  .quiz-question { font-size:1.6rem; margin:18px 0 22px; }
+  .quiz-question .char { font-size:2.6rem; color:#ffd76e; display:block; margin-bottom:6px; }
+  .quiz-options { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  @media(max-width:520px){ .quiz-options{grid-template-columns:1fr;} }
+  .quiz-options button {
+    background:rgba(255,255,255,.09); border:2px solid transparent; color:#eef1f8; padding:14px;
+    border-radius:12px; font-size:1.05rem; cursor:pointer; transition:.15s;
+  }
+  .quiz-options button:hover { background:rgba(255,255,255,.18); }
+  .quiz-options button.correct { background:#2e9e5b; border-color:#2e9e5b; }
+  .quiz-options button.wrong { background:#c0392b; border-color:#c0392b; }
+  .quiz-score { margin-top:16px; color:#aab4d4; }
+  /* Match */
+  .match-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .match-col button {
+    width:100%; padding:16px 8px; font-size:1.15rem; border-radius:12px; cursor:pointer; transition:.15s;
+    background:rgba(255,255,255,.09); color:#eef1f8; border:2px solid rgba(255,255,255,.15);
+  }
+  .match-col button:hover { background:rgba(255,255,255,.2); }
+  .match-col button.selected { border-color:#ffd76e; background:rgba(255,215,110,.2); }
+  .match-col button.done { background:#2e9e5b; border-color:#2e9e5b; opacity:.75; cursor:default; }
+  /* Sentences */
+  .sent { background:rgba(255,255,255,.06); border-left:4px solid #ffd76e; border-radius:10px; padding:16px 18px; margin-bottom:12px; }
+  .sent .zh { font-size:1.35rem; margin-bottom:4px; }
+  .sent .py { color:#8f9cc4; font-size:.95rem; margin-bottom:4px; }
+  .sent .ru { color:#ffd76e; font-size:.95rem; }
+  .sent .btn-speak { width:30px; height:30px; font-size:.9rem; margin-left:10px; vertical-align:middle; }
+  footer { text-align:center; color:#6d79a3; font-size:.8rem; padding-bottom:26px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>📚 Урок 1 · <span>在家 · At home</span></h1>
+  <p>7 новых слов HSK 1 · 第 64 页</p>
+</header>
+
+<div class="nav">
+  <button class="active" data-tab="flash">🃏 Карточки</button>
+  <button data-tab="quiz">✏️ Викторина</button>
+  <button data-tab="match">🧩 Подбери пару</button>
+  <button data-tab="text">💬 Диалог</button>
+</div>
+
+<!-- Flashcards -->
+<div class="tab active" id="tab-flash">
+  <p class="hint">Нажми на карточку, чтобы перевернуть · 🔊 — прослушать</p>
+  <div class="card-grid" id="cardGrid"></div>
+</div>
+
+<!-- Quiz -->
+<div class="tab" id="tab-quiz">
+  <div class="quiz-box">
+    <div id="quizMain">
+      <div class="quiz-question" id="qQuestion"></div>
+      <div class="quiz-options" id="qOptions"></div>
+      <div class="quiz-score" id="qScore"></div>
+    </div>
+    <div id="quizResult" style="display:none;">
+      <div class="quiz-question">🏆 <span id="quizFinal"></span></div>
+      <button class="nav active" style="border:none;" onclick="startQuiz()">Начать заново</button>
+    </div>
+  </div>
+</div>
+
+<!-- Match -->
+<div class="tab" id="tab-match">
+  <p class="hint">Выбери иероглиф слева и его значение справа</p>
+  <div class="match-grid">
+    <div class="match-col" id="matchLeft"></div>
+    <div class="match-col" id="matchRight"></div>
+  </div>
+  <p class="quiz-score" id="matchScore"></p>
+  <div style="text-align:center; margin-top:14px;"><button class="nav active" style="border:none;" onclick="startMatch()">🔀 Перемешать</button></div>
+</div>
+
+<!-- Text -->
+<div class="tab" id="tab-text">
+  <p class="hint">Урок «Где котёнок? Где щенок?» — кликай 🔊 для озвучки</p>
+  <div id="sentList"></div>
+</div>
+
+<footer>HSK 1 Standard Course · Урок 9 «在家 · At home»</footer>
+
+<script>
+const WORDS = [
+  { zh:'小',     py:'xiǎo',            pos:'adj.',  en:'small, little', ru:'маленький',  emoji:'🐣' },
+  { zh:'猫',     py:'māo',             pos:'n.',    en:'cat',           ru:'кот / кошка', emoji:'🐱' },
+  { zh:'在',     py:'zài',             pos:'v.',    en:'to be in/on/at', ru:'находиться', emoji:'📍' },
+  { zh:'那儿',   py:'nàr',             pos:'pron.', en:'there',         ru:'там',        emoji:'👉' },
+  { zh:'狗',     py:'gǒu',             pos:'n.',    en:'dog',           ru:'собака',     emoji:'🐶' },
+  { zh:'椅子',   py:'yǐzi',            pos:'n.',    en:'chair',         ru:'стул',       emoji:'🪑' },
+  { zh:'下面 (下)', py:'xiàmiàn (xià)', pos:'n.',    en:'under, below',  ru:'под, снизу', emoji:'⬇️' },
+];
+const SENT = [
+  { zh:'小猫在哪儿?',  py:'Xiǎo māo zài nǎr?',   ru:'Где котёнок?' },
+  { zh:'小猫在那儿。',  py:'Xiǎo māo zài nàr.',    ru:'Котёнок там.' },
+  { zh:'小狗在哪儿?',  py:'Xiǎo gǒu zài nǎr?',    ru:'Где щенок?' },
+  { zh:'小狗在椅子下面。', py:'Xiǎo gǒu zài yǐzi xiàmiàn.', ru:'Щенок под стулом.' },
+];
+
+function speak(text){
+  if(!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'zh-CN'; u.rate = 0.8;
+  speechSynthesis.speak(u);
+}
+
+// --- tabs ---
+document.querySelectorAll('.nav button[data-tab]').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    document.getElementById('tab-'+b.dataset.tab).classList.add('active');
+    if(b.dataset.tab==='quiz' && !quizRunning) startQuiz();
+    if(b.dataset.tab==='match' && !matchStarted) startMatch();
+  });
+});
+
+// --- flashcards ---
+const grid = document.getElementById('cardGrid');
+WORDS.forEach(w=>{
+  const c = document.createElement('div');
+  c.className = 'flip-card';
+  c.innerHTML = `<div class="flip-inner">
+    <div class="flip-face flip-front">
+      <div class="char">${w.zh}</div><div class="pin">${w.py}</div>
+      <button class="btn-speak">🔊</button>
+    </div>
+    <div class="flip-face flip-back">
+      <div class="emoji">${w.emoji}</div><div class="word">${w.ru}</div>
+      <div class="pos">${w.pos} ${w.en}</div>
+    </div></div>`;
+  c.querySelector('.btn-speak').addEventListener('click',e=>{e.stopPropagation(); speak(w.zh);});
+  c.addEventListener('click',()=>c.classList.toggle('flipped'));
+  grid.appendChild(c);
+});
+
+// --- quiz ---
+let quizRunning=false, qPool=[], qScore=0, qIdx=0, qMode='zh';
+function startQuiz(){
+  quizRunning=true; qScore=0; qIdx=0;
+  qPool=[...WORDS].sort(()=>Math.random()-.5).slice(0,7);
+  document.getElementById('quizMain').style.display='block';
+  document.getElementById('quizResult').style.display='none';
+  nextQuestion();
+}
+function nextQuestion(){
+  if(qIdx>=qPool.length){ showQuizResult(); return; }
+  const w=qPool[qIdx];
+  qMode = Math.random()<.5 ? 'zh':'ru';
+  const q=document.getElementById('qQuestion');
+  if(qMode==='zh'){
+    q.innerHTML=`<span class="char">${w.zh} · ${w.py}</span>Как переводится это слово?`;
+  }else{
+    q.innerHTML=`<span class="char">«${w.ru}»</span>Выбери правильный иероглиф:`;
+  }
+  const opts=[...WORDS].filter(x=>x.zh!==w.zh).sort(()=>Math.random()-.5).slice(0,3);
+  opts.push(w); opts.sort(()=>Math.random()-.5);
+  const box=document.getElementById('qOptions'); box.innerHTML='';
+  opts.forEach(o=>{
+    const b=document.createElement('button');
+    b.textContent = qMode==='zh' ? o.ru : `${o.zh} · ${o.py}`;
+    b.onclick=()=>{
+      const good = (qMode==='zh') ? (o.ru===w.ru) : (o.zh===w.zh);
+      if(good){ b.classList.add('correct'); qScore++; speak(w.zh); }
+      else { b.classList.add('wrong'); box.querySelectorAll('button').forEach(x=>{
+        const ok = (qMode==='zh') ? (x.textContent===w.ru) : (x.textContent.includes(w.zh));
+        if(ok) x.classList.add('correct');
+      }); }
+      box.querySelectorAll('button').forEach(x=>x.onclick=null);
+      document.getElementById('qScore').textContent=`Вопрос ${qIdx+1}/${qPool.length} · Очки: ${qScore}`;
+      setTimeout(()=>{ qIdx++; nextQuestion(); }, 1100);
+    };
+    box.appendChild(b);
+  });
+  document.getElementById('qScore').textContent=`Вопрос ${qIdx+1}/${qPool.length} · Очки: ${qScore}`;
+}
+function showQuizResult(){
+  document.getElementById('quizMain').style.display='none';
+  document.getElementById('quizResult').style.display='block';
+  document.getElementById('quizFinal').textContent = `Игра окончена: ${qScore} из ${qPool.length} правильно!`;
+}
+
+// --- match ---
+let matchStarted=false, selLeft=null, selRight=null, matchLeft=0;
+function startMatch(){
+  matchStarted=true; matchLeft=WORDS.length; selLeft=null; selRight=null;
+  const L=document.getElementById('matchLeft'), R=document.getElementById('matchRight');
+  L.innerHTML=''; R.innerHTML='';
+  const shuffled=[...WORDS].sort(()=>Math.random()-.5);
+  shuffled.forEach(w=>{
+    const a=document.createElement('button');
+    a.textContent=`${w.zh} · ${w.py}`; a.dataset.zh=w.zh;
+    a.onclick=()=>{ selLeft=a; updateSel(); }; L.appendChild(a);
+  });
+  [...WORDS].sort(()=>Math.random()-.5).forEach(w=>{
+    const b=document.createElement('button');
+    b.textContent=`${w.emoji} ${w.ru}`; b.dataset.zh=w.zh;
+    b.onclick=()=>{ selRight=b; updateSel(); }; R.appendChild(b);
+  });
+  document.getElementById('matchScore').textContent='';
+}
+function updateSel(){
+  document.querySelectorAll('.match-col button').forEach(b=>b.classList.remove('selected'));
+  selLeft && selLeft.classList.add('selected');
+  selRight && selRight.classList.add('selected');
+  if(selLeft && selRight){
+    if(selLeft.dataset.zh===selRight.dataset.zh){
+      const zh=selLeft.dataset.zh; speak(zh);
+      document.querySelectorAll('.match-col button').forEach(b=>{
+        if(b.dataset.zh===zh) b.classList.add('done');
+      });
+      matchLeft--;
+      document.getElementById('matchScore').textContent = matchLeft===0 ? '🎉 Все пары найдены!' : `Осталось пар: ${matchLeft}`;
+    } else {
+      selLeft.classList.add('wrong'); selRight.classList.add('wrong');
+      setTimeout(()=>{ selLeft&&selLeft.classList.remove('wrong'); selRight&&selRight.classList.remove('wrong'); }, 500);
+    }
+    selLeft=null; selRight=null;
+    setTimeout(()=>document.querySelectorAll('.match-col button.selected').forEach(b=>b.classList.remove('selected')),300);
+  }
+}
+
+// --- sentences ---
+const sList=document.getElementById('sentList');
+SENT.forEach(s=>{
+  const d=document.createElement('div'); d.className='sent';
+  d.innerHTML=`<div class="zh">${s.zh}<button class="btn-speak">🔊</button></div>
+    <div class="py">${s.py}</div><div class="ru">${s.ru}</div>`;
+  d.querySelector('.btn-speak').onclick=()=>speak(s.zh);
+  sList.appendChild(d);
+});
+</script>
+</body>
+</html>
